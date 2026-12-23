@@ -1,0 +1,444 @@
+/* =====================================================================
+   COMPONENTS.CSS
+   Peças reutilizáveis: cortina, cursor, granulação, cabeçalho, botões,
+   links, menu do celular e faixa em movimento.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Cortina de entrada
+   --------------------------------------------------------------------- */
+.curtain { display: none; }
+
+.js .curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  transition: transform 1100ms var(--ease-io) 350ms;
+  pointer-events: none;
+}
+/* faixa vinho na borda de baixo: marca o "corte" quando a cortina sobe */
+.js .curtain::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--wine);
+}
+.curtain__mark {
+  display: block;
+  width: clamp(200px, 26vw, 360px);
+  /* "backwards": depois da entrada, a transição de saída consegue agir */
+  animation: curtain-mark 900ms var(--ease-out) backwards;
+}
+.curtain__mark img { width: 100%; height: auto; }
+.is-ready .curtain { transform: translate3d(0, -100%, 0); }
+.is-ready .curtain__mark {
+  transform: translate3d(0, -40%, 0);
+  opacity: 0;
+  transition: transform 900ms var(--ease-io) 250ms, opacity 500ms linear 450ms;
+}
+
+@keyframes curtain-mark {
+  from { transform: translate3d(0, 40%, 0); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------
+   Barra de progresso da rolagem
+   --------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 101;
+  height: 2px;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------------------------------------------------------------------
+   Granulação
+   --------------------------------------------------------------------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  width: 100%;
+  height: 100%;
+  opacity: .07;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   Cursor customizado (ativado pelo JS só em mouse/trackpad)
+   --------------------------------------------------------------------- */
+.cursor { display: none; }
+
+.has-cursor .cursor {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+.has-cursor,
+.has-cursor a,
+.has-cursor button { cursor: none; }
+
+.cursor__dot,
+.cursor__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+}
+.cursor__ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid var(--text-3);
+  transition:
+    width 400ms var(--ease-out),
+    height 400ms var(--ease-out),
+    margin 400ms var(--ease-out),
+    background-color 300ms var(--ease-ui),
+    border-color 300ms var(--ease-ui),
+    opacity 300ms var(--ease-ui);
+}
+.cursor__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity 200ms var(--ease-ui), transform 400ms var(--ease-out);
+  white-space: nowrap;
+}
+
+/* Sobre links e botões: o anel cresce */
+.cursor.is-link .cursor__ring {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: var(--accent);
+}
+/* Sobre áreas com data-cursor: o anel vira um selo com texto */
+.cursor.is-label .cursor__ring {
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  background: var(--wine);
+  border-color: var(--wine);
+}
+.cursor.is-label .cursor__label { opacity: 1; transform: none; }
+.cursor.is-label .cursor__dot,
+.cursor.is-hidden .cursor__dot,
+.cursor.is-hidden .cursor__ring { opacity: 0; }
+
+/* ---------------------------------------------------------------------
+   Rolagem de rótulo: o texto sobe e uma cópia entra por baixo
+   --------------------------------------------------------------------- */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+  height: 1.25em;
+  vertical-align: top;
+}
+.roll > span {
+  display: block;
+  position: relative;
+  transition: transform 450ms var(--ease-out);
+}
+.roll > span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  white-space: nowrap;
+}
+a:hover .roll > span,
+a:focus-visible .roll > span,
+.roll:hover > span { transform: translate3d(0, -100%, 0); }
+
+/* ---------------------------------------------------------------------
+   Botões
+   --------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--s-5);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  border-radius: 2px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 100ms var(--ease-ui), color var(--t-out) var(--ease-ui);
+}
+.btn:active { transform: scale(.97); }
+
+.btn--primary { background: var(--wine); color: var(--paper); }
+
+/* Preenchimento que sobe por baixo no hover */
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 400ms var(--ease-out);
+}
+.btn--primary:hover { color: var(--ink); }
+.btn--primary:hover::before { transform: scaleY(1); }
+
+/* No tema claro o preenchimento é escuro */
+body[data-theme='paper'] .btn--primary::before { background: var(--ink); }
+body[data-theme='paper'] .btn--primary:hover { color: var(--paper); }
+
+.btn--sm { min-height: 40px; padding: 0 var(--s-4); font-size: 14px; }
+
+/* Elementos magnéticos recebem transform do JS; aqui só suavizamos a volta */
+[data-magnetic] { will-change: transform; }
+
+/* ---------------------------------------------------------------------
+   Link com linha que se redesenha
+   --------------------------------------------------------------------- */
+.link-line {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  font-weight: 500;
+}
+.link-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+}
+.link-line:hover::after,
+.link-line:focus-visible::after { animation: line-redraw 700ms var(--ease-out); }
+
+@keyframes line-redraw {
+  0%   { transform: scaleX(1); transform-origin: right; }
+  45%  { transform: scaleX(0); transform-origin: right; }
+  46%  { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ---------------------------------------------------------------------
+   Cabeçalho
+   --------------------------------------------------------------------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  color: var(--text);
+  transition:
+    transform 500ms var(--ease-out),
+    background-color 400ms var(--ease-ui);
+}
+.header.is-scrolled { background-color: rgba(13, 12, 11, .92); }
+body[data-theme='paper'] .header.is-scrolled { background-color: rgba(236, 229, 218, .94); }
+.header.is-hidden { transform: translate3d(0, -100%, 0); }
+
+/* Entrada do cabeçalho depois da cortina */
+.js .header { transform: translate3d(0, -100%, 0); }
+.js.is-ready .header:not(.is-hidden) { transform: none; transition-delay: 900ms; }
+.js.is-ready.is-settled .header:not(.is-hidden) { transition-delay: 0ms; }
+/* navegando com o teclado, o cabeçalho reaparece quando recebe o foco */
+.js.is-ready .header:has(:focus-visible) { transform: none; }
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  height: 100%;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: inline-flex; align-items: center; gap: var(--s-3); }
+.brand__mark {
+  position: relative;
+  display: block;
+  height: 34px;
+  aspect-ratio: 188 / 144;
+  transition: transform 500ms var(--ease-out);
+}
+.brand__logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 600ms var(--ease-soft);
+}
+/* no tema claro (seção Sobre) o "L" branco sumiria: troca pela versão escura */
+.brand__logo--dark { opacity: 0; }
+body[data-theme='paper'] .brand__logo--light { opacity: 0; }
+body[data-theme='paper'] .brand__logo--dark  { opacity: 1; }
+.brand:hover .brand__mark { transform: scale(1.08); }
+.brand__name { font-weight: 600; font-size: 15px; }
+
+.nav__list { display: flex; gap: var(--s-6); }
+.nav__link { font-size: 15px; font-weight: 500; }
+.nav__link.is-current { color: var(--accent); }
+
+.header__end { display: flex; align-items: center; gap: var(--s-5); }
+
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 14px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.clock__dot,
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ember);
+  animation: pulse 2.4s var(--ease-ui) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .25; }
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.menu-toggle__icon { position: relative; width: 22px; height: 10px; }
+.menu-toggle__icon i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 300ms var(--ease-out), top 300ms var(--ease-out);
+}
+.menu-toggle__icon i:first-child { top: 0; }
+.menu-toggle__icon i:last-child  { top: calc(100% - 1.5px); }
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon i:first-child { top: 4px; transform: rotate(45deg); }
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon i:last-child  { top: 4px; transform: rotate(-45deg); }
+
+@media (max-width: 1100px) { .clock { display: none; } }
+@media (max-width: 900px) {
+  .nav, .header__end .btn { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+
+/* ---------------------------------------------------------------------
+   Menu em tela cheia (celular)
+   --------------------------------------------------------------------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + var(--s-7)) var(--gutter) var(--s-7);
+  background: var(--ink);
+  color: var(--paper);
+  overflow-y: auto; /* celular deitado: os itens não cabem na altura */
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 600ms var(--ease-io);
+}
+.menu[hidden] { display: none; }
+.menu.is-open { clip-path: inset(0 0 0 0); }
+.menu__list a {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(48px, 15vw, 96px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  transform: translate3d(0, 40px, 0);
+  opacity: 0;
+  transition: transform 700ms var(--ease-out), opacity 500ms var(--ease-ui), color 200ms var(--ease-ui);
+}
+.menu.is-open .menu__list li:nth-child(1) a { transition-delay: 120ms; }
+.menu.is-open .menu__list li:nth-child(2) a { transition-delay: 170ms; }
+.menu.is-open .menu__list li:nth-child(3) a { transition-delay: 220ms; }
+.menu.is-open .menu__list li:nth-child(4) a { transition-delay: 270ms; }
+.menu.is-open .menu__list li:nth-child(5) a { transition-delay: 320ms; }
+.menu.is-open .menu__list li:nth-child(6) a { transition-delay: 370ms; }
+.menu.is-open .menu__list a { transform: none; opacity: 1; }
+.menu__list a:hover { color: var(--ember); }
+.menu__foot { color: #b8afa3; font-size: 14px; }
+
+/* Menu aberto sobre uma seção clara: o cabeçalho acompanha o fundo escuro */
+.menu-open body .header { --text: var(--paper); --line: rgba(236, 229, 218, .14); }
+.menu-open body .header.is-scrolled { background-color: var(--ink); }
+.menu-open body .brand__logo--light { opacity: 1; }
+.menu-open body .brand__logo--dark { opacity: 0; }
+
+/* ---------------------------------------------------------------------
+   Faixa em movimento
+   --------------------------------------------------------------------- */
+.marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--wine);
+  color: var(--paper);
+  padding-block: var(--s-4);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee__track span,
+.marquee__track i {
+  font-family: var(--f-display);
+  font-size: clamp(36px, 5.5vw, 84px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-style: normal;
+}
+.marquee__track i {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: .35em;
+  font-size: clamp(20px, 2.6vw, 40px);
+  color: var(--ink);
+}

@@ -1,0 +1,224 @@
+/* =====================================================================
+   BASE.CSS
+   Tokens de design, reset, tipografia, grid e estados de animação.
+   Ordem dos arquivos: base.css → components.css → sections.css
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Propriedades registradas
+   Registrar as cores como <color> permite que elas sejam ANIMADAS
+   quando o tema da página muda (escuro ↔ papel) durante a rolagem.
+   --------------------------------------------------------------------- */
+@property --text   { syntax: '<color>'; inherits: true; initial-value: #ece5da; }
+@property --text-2 { syntax: '<color>'; inherits: true; initial-value: #b8afa3; }
+@property --text-3 { syntax: '<color>'; inherits: true; initial-value: #8b8379; }
+@property --line   { syntax: '<color>'; inherits: true; initial-value: rgba(236, 229, 218, .14); }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #d94a1e; }
+
+/* ---------------------------------------------------------------------
+   2. Tokens
+   --------------------------------------------------------------------- */
+:root {
+  /* Paleta */
+  --ink:        #0d0c0b;   /* fundo principal: preto quente, nunca #000 */
+  --ink-2:      #151311;   /* superfícies */
+  --ink-3:      #1f1c19;   /* superfícies elevadas */
+  --paper:      #ece5da;   /* off-white editorial */
+  --paper-2:    #e1d8ca;
+  --wine:       #a10d0d;   /* vermelho vinho: blocos, palavras gigantes, botão */
+  --wine-2:     #7a0a0a;
+  --ember:      #d94a1e;   /* laranja queimado: pequenos detalhes em fundo escuro */
+
+  /* Cores de texto (mudam com o tema) */
+  --text:   #ece5da;
+  --text-2: #b8afa3;
+  --text-3: #8b8379;
+  --line:   rgba(236, 229, 218, .14);
+  --accent: #d94a1e;
+
+  /* Tipografia */
+  --f-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-body:    'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif:   'Instrument Serif', Georgia, serif;
+
+  /* Escala de espaçamento (só estes valores) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* Layout */
+  --container: 1400px;
+  --gutter: clamp(24px, 5vw, 80px);
+  --air: clamp(88px, 10vw, 144px);       /* respiro vertical das seções */
+  --header-h: 72px;
+
+  /* Movimento */
+  --ease-out:  cubic-bezier(.16, 1, .3, 1);   /* entradas */
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+  --ease-ui:   cubic-bezier(.4, 0, .2, 1);    /* controles */
+  --ease-io:   cubic-bezier(.76, 0, .24, 1);  /* cortinas */
+  --t-in: 130ms;
+  --t-out: 150ms;
+}
+
+@media (max-width: 640px) {
+  :root { --header-h: 60px; }
+}
+
+/* ---------------------------------------------------------------------
+   3. Reset
+   --------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Transição fluida entre seções escuras e claras */
+  transition:
+    background-color 900ms var(--ease-soft),
+    --text 900ms var(--ease-soft),
+    --text-2 900ms var(--ease-soft),
+    --text-3 900ms var(--ease-soft),
+    --line 900ms var(--ease-soft),
+    --accent 900ms var(--ease-soft);
+}
+
+/* Tema claro (seção Sobre): o corpo inteiro muda de cor */
+body[data-theme='paper'] {
+  background-color: var(--paper);
+  --text:   #141210;
+  --text-2: #3d3832;
+  --text-3: #6a635a;
+  --line:   rgba(20, 18, 16, .16);
+  --accent: #a10d0d;
+}
+
+img, picture, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: var(--wine); color: var(--paper); }
+
+/* Foco visível e consistente */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* A página corta o que vaza na horizontal sem criar contêiner de rolagem
+   (overflow: clip mantém o position: sticky funcionando) */
+.page { overflow-x: clip; }
+
+/* ---------------------------------------------------------------------
+   4. Layout
+   --------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------------------------------------------------------------------
+   5. Tipografia
+   --------------------------------------------------------------------- */
+.display {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .86;
+  letter-spacing: -.01em;
+}
+
+h2.display { font-size: clamp(56px, 9vw, 150px); }
+
+/* Linhas mascaradas para a revelação dos títulos */
+.line {
+  display: block;
+  overflow: hidden;
+  /* espaço extra para não cortar acentos (Ó, É) nem descendentes */
+  padding-block: .16em .06em;
+  margin-block: -.16em -.06em;
+}
+.line > span { display: block; }
+
+.skip-link {
+  position: fixed;
+  top: var(--s-3);
+  left: var(--s-3);
+  z-index: 1000;
+  padding: var(--s-3) var(--s-4);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 200ms var(--ease-ui);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------------------------------------------------------------------
+   6. Estados de animação
+   Só valem com a classe .js no <html>: sem JavaScript, tudo aparece.
+   --------------------------------------------------------------------- */
+
+/* Blocos: sobem 16px e aparecem */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Imagens: entram com uma "cortina" que sobe.
+   O recorte vai no primeiro filho (e não no elemento observado), porque um
+   elemento 100% recortado nunca "cruza" a tela para o IntersectionObserver. */
+.js [data-reveal='picture'] { opacity: 1; transform: none; }
+.js [data-reveal='picture'] > :first-child {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1400ms var(--ease-io);
+}
+.js [data-reveal='picture'].is-in > :first-child { clip-path: inset(0 0 0 0); }
+
+/* Títulos: cada linha sobe de dentro da máscara */
+.js [data-reveal-lines] .line > span {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js [data-reveal-lines].is-in .line > span { transform: none; }
+
+/* Preferência por menos movimento: tudo no lugar final, sem transição.
+   (Para testar as animações mesmo assim, abra a página com ?motion=1.) */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force-motion) { scroll-behavior: auto; }
+  html:not(.force-motion) *,
+  html:not(.force-motion) *::before,
+  html:not(.force-motion) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html:not(.force-motion).js [data-reveal],
+  html:not(.force-motion).js [data-reveal-lines] .line > span { opacity: 1; transform: none; }
+  html:not(.force-motion).js [data-reveal='picture'] > :first-child { clip-path: none; }
+}

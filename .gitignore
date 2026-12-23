@@ -1,0 +1,9 @@
+# Originais pesados que o site não usa (a foto traz dados da câmera e do fotógrafo)
+img/Leandro Greg*.jpg
+img/logo.png
+
+# Configuração local
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store

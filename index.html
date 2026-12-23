@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Segurança: só carrega arquivos deste site e as fontes do Google.
+       Scripts embutidos, iframes, plugins e envio de formulários ficam bloqueados.
+       Se um dia usar outro serviço (vídeo, analytics...), libere o endereço dele aqui. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leandro Gregório: desenvolvedor Front-end, Web e Mobile</title>
+  <meta name="description" content="Portfólio de Leandro Gregório, desenvolvedor Front-end, Web e Mobile que transforma ideias em soluções reais unindo código, design e som." />
+  <meta name="theme-color" content="#0d0c0b" />
+
+  <!-- Open Graph (troque a URL da imagem quando publicar) -->
+  <meta property="og:title" content="Leandro Gregório: Front-end, Web e Mobile" />
+  <meta property="og:description" content="Transformo ideias em soluções reais, unindo trabalho, criatividade e tecnologia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="img/leandro-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon com o monograma da logo -->
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+
+  <!-- Fontes: Anton (display condensada), Instrument Sans (texto) e Instrument Serif (detalhe editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+
+  <!-- A foto do hero é a primeira coisa a aparecer: carregamos antes -->
+  <link rel="preload" as="image" href="img/leandro-hero.webp" type="image/webp" />
+  <link rel="preload" as="image" href="img/logo-full.webp" type="image/webp" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <!-- Libera os estados iniciais das animações antes da primeira pintura -->
+  <script src="js/head.js"></script>
+</head>
+
+<body data-theme="dark">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cortina de entrada (só existe com JS ativo; some sozinha) -->
+  <div class="curtain" aria-hidden="true">
+    <picture class="curtain__mark">
+      <source srcset="img/logo-full.webp" type="image/webp" />
+      <img src="img/logo-full.png" width="720" height="505" alt="" />
+    </picture>
+  </div>
+
+  <!-- Barra de progresso da rolagem -->
+  <div class="scroll-progress" aria-hidden="true"><span data-progress></span></div>
+
+  <!-- Cursor customizado (apenas em mouse/trackpad) -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"><span class="cursor__label" data-cursor-label></span></span>
+  </div>
+
+  <!-- Textura de granulação sutil, estilo papel/filme -->
+  <svg class="grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)" />
+  </svg>
+
+  <!-- ============================ CABEÇALHO ============================ -->
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a href="#inicio" class="brand" aria-label="Leandro Gregório, voltar ao início">
+        <!-- Monograma da logo: versão clara no tema escuro, versão escura no tema claro -->
+        <span class="brand__mark" aria-hidden="true">
+          <img class="brand__logo brand__logo--light" src="img/logo-mark.png" width="188" height="144" alt="" />
+          <img class="brand__logo brand__logo--dark" src="img/logo-mark-dark.png" width="188" height="144" alt="" />
+        </span>
+        <span class="brand__name">Leandro Gregório</span>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav__list">
+          <li><a class="nav__link roll" href="#sobre"><span data-text="Sobre">Sobre</span></a></li>
+          <li><a class="nav__link roll" href="#projetos"><span data-text="Projetos">Projetos</span></a></li>
+          <li><a class="nav__link roll" href="#repertorio"><span data-text="Repertório">Repertório</span></a></li>
+          <li><a class="nav__link roll" href="#trajetoria"><span data-text="Trajetória">Trajetória</span></a></li>
+          <li><a class="nav__link roll" href="#campo"><span data-text="Em campo">Em campo</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header__end">
+        <p class="clock" aria-label="Horário de Brasília">
+          <span class="clock__dot" aria-hidden="true"></span>
+          <span>Brasil</span>
+          <time data-clock>--:--</time>
+        </p>
+        <a class="btn btn--primary btn--sm" href="#contato" data-magnetic>
+          <span class="btn__label roll"><span data-text="Contato">Contato</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="menu-toggle__label">Menu</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu em tela cheia (celular) -->
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Menu do celular">
+      <ul class="menu__list">
+        <li><a href="#sobre" data-menu-link>Sobre</a></li>
+        <li><a href="#projetos" data-menu-link>Projetos</a></li>
+        <li><a href="#repertorio" data-menu-link>Repertório</a></li>
+        <li><a href="#trajetoria" data-menu-link>Trajetória</a></li>
+        <li><a href="#campo" data-menu-link>Em campo</a></li>
+        <li><a href="#contato" data-menu-link>Contato</a></li>
+      </ul>
+    </nav>
+    <p class="menu__foot">Front-end · Web · Mobile</p>
+  </div>
+
+  <main id="conteudo" class="page">
+
+    <!-- ============================ 1. HERO ============================ -->
+    <section class="hero" id="inicio" data-theme="dark" aria-label="Apresentação">
+      <div class="hero__meta container">
+        <p>Design &amp;
+        <br />soluções digitais</p>
+        <p class="hero__status"><span class="pulse" aria-hidden="true"></span>Aberto a novos projetos</p>
+      </div>
+
+      <div class="hero__intro container" data-hero-intro>
+        <p class="hero__hello">Olá, eu sou</p>
+        <h1 class="hero__name">
+          <span class="line"><span>Leandro</span></span>
+          <span class="line"><span>Gregório</span></span>
+        </h1>
+        <p class="hero__role">Front-end, Web &amp; Mobile</p>
+      </div>
+
+      <div class="hero__aside" data-hero-aside>
+        <p class="hero__lead">
+          Transformo ideias em soluções reais, unindo trabalho, criatividade e tecnologia
+          para impactar positivamente a vida das pessoas.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projetos" data-magnetic>
+            <span class="btn__label roll"><span data-text="Ver projetos">Ver projetos</span></span>
+          </a>
+          <a class="link-line" href="#contato">Vamos conversar</a>
+        </div>
+        <ul class="hero__facts" aria-label="Em resumo">
+          <li><strong>5+</strong><span>anos de vivência prática em tecnologia</span></li>
+          <li><strong>ADS</strong><span>Análise e Desenvolvimento de Sistemas</span></li>
+          <li><strong>Web/App</strong><span>do layout ao app, com olhar de designer</span></li>
+        </ul>
+      </div>
+
+      <figure class="hero__photo" data-hero-photo>
+        <picture>
+          <source srcset="img/leandro-hero.webp" type="image/webp" />
+          <img src="img/leandro-hero.jpg" width="1300" height="1861"
+               alt="Retrato de Leandro Gregório em preto e branco, camiseta preta com grafismo vermelho" />
+        </picture>
+      </figure>
+
+      <!-- Palavra gigante: decorativa. data-fit = fração da largura da tela que ela ocupa
+           (0.7 = 70%). Aumente ou diminua esse número para mudar o tamanho. -->
+      <p class="hero__word" aria-hidden="true" data-fit="0.5" data-split-chars>Portfólio</p>
+
+    </section>
+
+    <!-- Faixa em movimento (reage à velocidade da rolagem) -->
+    <div class="marquee" aria-hidden="true" data-marquee>
+      <div class="marquee__track" data-marquee-track>
+        <span>Front-end</span><i>✦</i><span>Web</span><i>✦</i><span>Mobile</span><i>✦</i>
+        <span>Design gráfico</span><i>✦</i><span>Edição de vídeo</span><i>✦</i><span>Produção musical</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============================ 2. SOBRE ============================ -->
+    <section class="about" id="sobre" data-theme="paper">
+      <div class="container about__grid">
+        <h2 class="display about__title" data-reveal-lines>
+          <span class="line"><span>Sobre</span></span>
+          <span class="line"><span>mim</span></span>
+        </h2>
+
+        <figure class="about__photo" data-reveal="picture">
+          <div class="about__photo-frame" data-parallax="-0.06">
+            <picture>
+              <source srcset="img/leandro-sobre.webp" type="image/webp" />
+              <img src="img/leandro-sobre.jpg" width="1000" height="984" loading="lazy"
+                   alt="Leandro Gregório olhando para o lado, retrato fechado em preto e branco" />
+            </picture>
+          </div>
+          <figcaption>Leandro Gregório, Brasil</figcaption>
+        </figure>
+
+        <div class="about__text">
+          <p class="about__lead" data-reveal>
+            Meu foco é transformar problemas reais em soluções que funcionam.
+          </p>
+          <p data-reveal>
+            Comecei na área de tecnologia aos 18 anos, trabalhando com manutenção de computadores, infraestrutura de redes e CFTV. <br>Depois disso mergulhei no setor de  revenda de sistemas comerciais.<br> Passei por vendas, suporte técnico e cheguei à implantação e treinamento de equipes direto nos clientes.<br>
+Ver de perto como as pessoas realmente usam um sistema no dia a dia despertou minha vontade de construir minhas próprias soluções.<br> Foi aí que decidi cursar Análise e Desenvolvimento de Sistemas.<br><br>
+Ao mesmo tempo, sempre gostei de cultivar meu lado criativo com Design Gráfico, Edição de Vídeo e Produção Musical, usando essas ferramentas para me expressar e colocar minhas ideias em prática. Hoje, levo essa bagagem visual e a vivência com usuários para o desenvolvimento Front-end, Web e Mobile.
+          </p>
+          
+        </div>
+
+        <blockquote class="about__quote" data-reveal>
+          <p>“Tecnologia boa é a que resolve o dia a dia de alguém.”</p>
+        </blockquote>
+
+        <dl class="about__facts" data-reveal>
+          <div><dt>Formação</dt><dd>ADS, Centro Universitário Braz Cubas</dd></div>
+          <div><dt>Foco</dt><dd>Front-end, Web e Mobile</dd></div>
+          <div><dt>Artístico</dt><dd>Design, vídeo e som</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================ 3. PROJETOS (momento principal: trilha horizontal) ============================ -->
+    <section class="work" id="projetos" data-theme="dark" data-work aria-label="Projetos selecionados">
+      <div class="work__sticky">
+        <div class="work__head container">
+          <h2 class="display work__title" data-reveal-lines>
+            <span class="line"><span>Projetos</span></span>
+          </h2>
+          <div class="work__meta">
+            <p class="work__count" aria-hidden="true"><span data-work-current>01</span> / 03</p>
+            <div class="work__bar" aria-hidden="true"><span data-work-bar></span></div>
+          </div>
+        </div>
+
+        <div class="work__viewport">
+          <div class="work__track" data-work-track>
+
+            <!-- Projeto 01 -->
+            <article class="project" data-project>
+              <div class="project__info">
+                <p class="project__num">01</p>
+                <p class="project__type">Plataforma SaaS · Full-Stack e QA</p>
+                <h3 class="project__title">ON IN<br />BEACH</h3>
+                <p class="project__desc">
+                  Plataforma web multi-tenant para quiosques de praia: o banhista faz o pedido pelo celular
+                  e o quiosque recebe e organiza tudo em tempo real, com mini PDV e checkout na areia.
+                  Como desenvolvedor Full-Stack e QA, melhorei a interface e o tratamento de pedidos
+                  simultâneos e criei um agente local em Node.js que liga a plataforma às impressoras
+                  térmicas dos quiosques.
+                </p>
+                <ul class="project__stack" aria-label="Tecnologias">
+                  <li>Node.js</li><li>Multi-tenant</li><li>QA</li><li>Git &amp; GitHub</li>
+                </ul>
+                <a class="link-line" href="https://www.oninbeach.com.br/" target="_blank" rel="noopener">Visitar o site ↗</a>
+              </div>
+
+              <a class="project__visual project__visual--site project__visual--dark" href="https://www.oninbeach.com.br/"
+                 target="_blank" rel="noopener" data-cursor="Visitar" aria-label="Abrir o site da ON IN BEACH em nova aba">
+                <div class="project__visual-inner" data-depth>
+                  <div class="mock mock--site">
+                    <div class="mock__bar"><i></i><i></i><i></i><span>oninbeach.com.br</span></div>
+                    <picture>
+                      <source srcset="img/projeto-on-in-beach.webp" type="image/webp" />
+                      <img src="img/projeto-on-in-beach.jpg" width="1312" height="820" loading="lazy"
+                           alt="Página inicial do site ON IN BEACH: logo amarelo e azul e o título sobre uma praia de céu azul" />
+                    </picture>
+                  </div>
+                </div>
+                <p class="project__note">Site publicado</p>
+              </a>
+            </article>
+
+            <!-- Projeto 02 -->
+            <article class="project" data-project>
+              <div class="project__info">
+                <p class="project__num">02</p>
+                <p class="project__type">App mobile · Estudo de caso</p>
+                <h3 class="project__title">Previsão de ondas<br />&amp; comunidade</h3>
+                <p class="project__desc">
+                  PRAYA é um protótipo que junta previsão de ondas por horário, com dados reais,
+                  e uma comunidade de surfistas com um feed para cada praia. Projeto solo, da ideia
+                  e do design ao app, à API e ao banco de dados: 35 telas, controles de privacidade
+                  e 68 testes automatizados.
+                </p>
+                <ul class="project__stack" aria-label="Tecnologias">
+                  <li>React Native</li><li>Expo</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Open-Meteo</li>
+                </ul>
+                <a class="link-line" href="https://github.com/LeandroGregorioo/estudo-de-caso-praya" target="_blank" rel="noopener">Ler estudo de caso ↗</a>
+              </div>
+
+              <a class="project__visual project__visual--sea" href="https://github.com/LeandroGregorioo/estudo-de-caso-praya"
+                 target="_blank" rel="noopener" data-cursor="Ler" aria-label="Abrir o estudo de caso do app PRAYA no GitHub">
+                <div class="project__visual-inner" data-depth>
+                  <!-- Telas reais do app: previsão e comunidade -->
+                  <div class="phones">
+                    <picture class="phones__item">
+                      <source srcset="img/projeto-praya-previsao.webp" type="image/webp" />
+                      <img src="img/projeto-praya-previsao.jpg" width="480" height="967" loading="lazy"
+                           alt="Tela inicial do app PRAYA com a previsão de ondas por horário na Praia da Baleia" />
+                    </picture>
+                    <picture class="phones__item">
+                      <source srcset="img/projeto-praya-comunidade.webp" type="image/webp" />
+                      <img src="img/projeto-praya-comunidade.jpg" width="480" height="967" loading="lazy"
+                           alt="Feed da comunidade da Praia da Baleia com a foto de um surfista" />
+                    </picture>
+                  </div>
+                </div>
+                <p class="project__note">Protótipo conceitual, sem vínculo com a marca</p>
+              </a>
+            </article>
+
+            <!-- Projeto 03 -->
+            <article class="project" data-project>
+              <div class="project__info">
+                <p class="project__num">03</p>
+                <p class="project__type">Landing page · Tecnologia e serviços</p>
+                <h3 class="project__title">Santa<br />Efigêninha</h3>
+                <p class="project__desc">
+                  Landing page de uma loja de tecnologia do Litoral Norte de SP que vai além da informática:
+                  redes, CFTV, energia solar e manutenção. Serviços por área, cards de trabalhos que viram
+                  com um clique, localização e contato direto pelo WhatsApp ou pela página de orçamento.
+                </p>
+                <ul class="project__stack" aria-label="Tecnologias">
+                  <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsivo</li>
+                </ul>
+                <a class="link-line" href="https://www.staefigeninha.com.br/" target="_blank" rel="noopener">Ver site no ar ↗</a>
+              </div>
+
+              <a class="project__visual project__visual--site" href="https://www.staefigeninha.com.br/"
+                 target="_blank" rel="noopener" data-cursor="Visitar" aria-label="Abrir o site da Santa Efigêninha em nova aba">
+                <div class="project__visual-inner" data-depth>
+                  <div class="mock mock--site">
+                    <div class="mock__bar"><i></i><i></i><i></i><span>staefigeninha.com.br</span></div>
+                    <picture>
+                      <source srcset="img/projeto-santa-efigeninha.webp" type="image/webp" />
+                      <img src="img/projeto-santa-efigeninha.jpg" width="1440" height="900" loading="lazy"
+                           alt="Página inicial do site Santa Efigêninha: título em destaque sobre fundo azul-escuro com linhas onduladas" />
+                    </picture>
+                  </div>
+                </div>
+                <p class="project__note">Site publicado</p>
+              </a>
+            </article>
+
+            <!-- Painel final da trilha -->
+            <a class="work__end" href="https://github.com/LeandroGregorioo" target="_blank" rel="noopener" data-cursor="GitHub">
+              <span class="work__end-label">Mais código</span>
+              <span class="display work__end-title">no GitHub</span>
+              <span class="work__end-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 4. REPERTÓRIO ============================ -->
+    <section class="skills" id="repertorio" data-theme="dark">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display" data-reveal-lines>
+            <span class="line"><span>Repertório</span></span>
+          </h2>
+          <p class="section-head__lead" data-reveal>Meu kit básico para transformar ideias em projetos reais.</p>
+        </div>
+
+        <div class="skills__grid">
+          <div class="skills__col">
+            <h3 class="skills__heading" data-reveal>Código</h3>
+            <ul class="rows" data-rows>
+              <li class="row" data-reveal><span class="row__name">HTML5</span><span class="row__note">Estrutura semântica</span></li>
+              <li class="row" data-reveal><span class="row__name">CSS3, Flexbox &amp; Grid</span><span class="row__note">Layouts responsivos</span></li>
+              <li class="row" data-reveal><span class="row__name">JavaScript</span><span class="row__note">Lógica de programação</span></li>
+              <li class="row" data-reveal><span class="row__name">React Native &amp; Expo</span><span class="row__note">Apps mobile</span></li>
+              <li class="row" data-reveal><span class="row__name">Git &amp; GitHub</span><span class="row__note">Versionamento</span></li>
+              <li class="row" data-reveal><span class="row__name">APIs REST</span><span class="row__note">Dados reais na tela</span></li>
+            </ul>
+          </div>
+
+          <div class="skills__col">
+            <h3 class="skills__heading" data-reveal>Além do código</h3>
+            <ul class="rows" data-rows>
+              <li class="row" data-reveal><span class="row__name">Photoshop &amp; Illustrator</span><span class="row__note">Imagem e vetor</span></li>
+              <li class="row" data-reveal><span class="row__name">Figma</span><span class="row__note">Interface e protótipo</span></li>
+              <li class="row" data-reveal><span class="row__name">Edição de vídeo</span><span class="row__note">Narrativa e ritmo</span></li>
+              <li class="row" data-reveal><span class="row__name">Áudio &amp; mixagem</span><span class="row__note">Equilíbrio e clareza</span></li>
+              <li class="row" data-reveal><span class="row__name">Produção musical</span><span class="row__note">Ableton Live</span></li>
+              <li class="row" data-reveal><span class="row__name">Suporte &amp; infraestrutura</span><span class="row__note">Atendimento e Redes de Computadores</span></li>
+            </ul>
+          </div>
+
+          <div class="skills__col">
+            <h3 class="skills__heading" data-reveal>Redes &amp; segurança</h3>
+            <ul class="rows" data-rows>
+              <li class="row" data-reveal><span class="row__name">FortiGate 30E</span><span class="row__note">Firewall e segurança de borda</span></li>
+              <li class="row" data-reveal><span class="row__name">TCP/IP · LAN/WAN</span><span class="row__note">Infraestrutura de rede</span></li>
+              <li class="row" data-reveal><span class="row__name">Cisco Packet Tracer</span><span class="row__note">Simulação de redes</span></li>
+              <li class="row" data-reveal><span class="row__name">Nmap &amp; Wireshark</span><span class="row__note">Varredura e análise de tráfego</span></li>
+              <li class="row" data-reveal><span class="row__name">Kali &amp; Arch Linux</span><span class="row__note">Ambientes de segurança</span></li>
+              <li class="row" data-reveal><span class="row__name">CFTV Intelbras</span><span class="row__note">Monitoramento por câmeras</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Equalizador interativo: as barras respondem à posição do mouse -->
+        <div class="eq" data-eq>
+          <div class="eq__bars" data-eq-bars aria-hidden="true"></div>
+          <p class="eq__caption" data-reveal>
+            <em>O ouvido afina o olhar.</em>Ouvir você e entender tudo sobre o seu projeto vem sempre antes de qualquer solução — é isso que faz o resultado fazer diferença de verdade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 5. PROCESSO ============================ -->
+    <section class="process" id="processo" data-theme="dark" data-process>
+      <div class="container process__grid">
+        <div class="process__head">
+          <h2 class="display" data-reveal-lines>
+            <span class="line"><span>Do rascunho</span></span>
+            <span class="line"><span>ao master</span></span>
+          </h2>
+          <p data-reveal>Meu processo segue a lógica de um estúdio: primeiro ouvir, depois compor, produzir e só então finalizar.</p>
+        </div>
+
+        <div class="steps-wrap">
+        <span class="steps__line" aria-hidden="true"><span data-process-line></span></span>
+        <ol class="steps">
+          <li class="step" data-step>
+            <span class="step__num">01</span>
+            <h3 class="step__title">Ouvir</h3>
+            <p>Entender quem vai usar, qual é a dor real e onde você quer chegar antes de começar qualquer tela.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="step__num">02</span>
+            <h3 class="step__title">Compor</h3>
+            <p>Desenhar a estrutura, a navegação e o protótipo para validar a ideia com segurança antes de construir.</p>
+          </li>
+          <li class="step" data-step>
+            <span class="step__num">03</span>
+            <h3 class="step__title">Produzir</h3>
+            <p>Transformar o protótipo em um site ou aplicativo real, responsivo e integrado ao que o seu negócio precisa</p>
+          </li>
+          <li class="step" data-step>
+            <span class="step__num">04</span>
+            <h3 class="step__title">Masterizar</h3>
+            <p>Testes reais, ajustes finos de desempenho e publicação. Aquele acabamento final que ninguém nota separado, mas todo mundo sente ao usar.</p>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 6. TRAJETÓRIA ============================ -->
+    <section class="journey" id="trajetoria" data-theme="dark" data-journey>
+      <div class="container">
+        <div class="journey__hero">
+          <p class="journey__number" aria-hidden="true" data-journey-number>5+</p>
+          <div class="journey__side">
+            <h2 class="display journey__title" data-reveal-lines>
+              <span class="line"><span>Anos de</span></span>
+              <span class="line"><span>campo</span></span>
+            </h2>
+            <p class="journey__lead" data-reveal>
+              Mais de cinco anos de vivência prática em tecnologia, do balcão da loja à sala do servidor.
+              É dessa base que vem o meu jeito de pensar em quem usa o sistema.
+            </p>
+          </div>
+        </div>
+
+        <ul class="timeline">
+          <li class="timeline__item" data-reveal>
+            <h3>Suporte técnico &amp; manutenção</h3>
+            <p>Diagnóstico, manutenção de equipamentos e atendimento direto ao usuário.</p>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <h3>Redes &amp; CFTV</h3>
+            <p>Infraestrutura de rede e sistemas de monitoramento por câmeras.</p>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <h3>Sistemas cliente-servidor</h3>
+            <p>Implantação de sistemas em lojas de materiais de construção.</p>
+          </li>
+          <li class="timeline__item timeline__item--edu" data-reveal>
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p>Centro Universitário Braz Cubas. Em conclusão.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ 7. FORMAÇÃO CONTÍNUA (cursos e certificações) ============================ -->
+    <section class="certs" id="cursos" data-theme="dark">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display" data-reveal-lines>
+            <span class="line"><span>Formação</span></span>
+            <span class="line"><span>contínua</span></span>
+          </h2>
+          <p class="section-head__lead" data-reveal>
+            Além da faculdade, sigo estudando redes, cibersegurança e inteligência artificial.
+          </p>
+        </div>
+
+        <!-- Destaque: a trilha de cibersegurança em andamento -->
+        <div class="certs__now" data-reveal>
+          <span class="pulse" aria-hidden="true"></span>
+          <p><strong>Em andamento:</strong> Trilha Ethical Hacker, Cisco Networking Academy</p>
+        </div>
+
+        <div class="certs__grid">
+          <div class="certs__group">
+            <h3 class="certs__org" data-reveal>Cisco Networking Academy</h3>
+            <ul>
+              <li class="cert" data-reveal><span class="cert__name">Networking Basics</span><span class="cert__meta">22 h · 2025</span><span class="cert__note">LAN/WAN, OSI, TCP/IP e Packet Tracer</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Introdução à Cibersegurança</span><span class="cert__meta">6 h · 2026</span></li>
+              <li class="cert cert--live" data-reveal><span class="cert__name">Trilha Ethical Hacker</span><span class="cert__meta">Em andamento</span></li>
+            </ul>
+          </div>
+
+          <div class="certs__group">
+            <h3 class="certs__org" data-reveal>Microsoft · Fundação Bradesco</h3>
+            <ul>
+              <li class="cert" data-reveal><span class="cert__name">AI-900: Fundamentos de IA no Azure</span><span class="cert__meta">16 h · 2026</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Soluções de IA no GitHub e Controle de Versões</span><span class="cert__meta">15 h · 2026</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Segurança em TI e LGPD</span><span class="cert__meta">12 h · 2026</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Linguagem de Programação Python</span><span class="cert__meta">16 h · 2024</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Fundamentos de TI, Hardware e Software</span><span class="cert__meta">7 h · 2026</span></li>
+            </ul>
+          </div>
+
+          <div class="certs__group">
+            <h3 class="certs__org" data-reveal>Rocketseat e outros</h3>
+            <ul>
+              <li class="cert" data-reveal><span class="cert__name">Desenvolvimento Mobile com React Native</span><span class="cert__meta">5 h · 2026</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Introdução à Análise de Dados com Power BI</span><span class="cert__meta">5 h · 2025</span></li>
+              <li class="cert" data-reveal><span class="cert__name">Domine a IA com Gemini e NotebookLM</span><span class="cert__meta">2 h · 2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 8. EM CAMPO (fotos reais de infraestrutura e implantação) ============================ -->
+    <section class="field" id="campo" data-theme="paper">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="display field__title" data-reveal-lines>
+            <span class="line"><span>Em campo</span></span>
+          </h2>
+          <p class="section-head__lead" data-reveal>
+            Infraestrutura e implantação em projetos reais, executados na Santa Efigêninha
+            Soluções em Tecnologia, em São Sebastião (SP).
+          </p>
+        </div>
+
+        <div class="field__grid">
+          <figure class="field__item field__item--rack" data-reveal="picture">
+            <div class="field__frame">
+              <picture>
+                <source srcset="img/campo-rack.webp" type="image/webp" />
+                <img src="img/campo-rack.jpg" width="404" height="539" loading="lazy"
+                     alt="Rack de rede montado com patch panel, switch, firewall FortiGate, roteadores de fibra e 4G e nobreak, com cabos identificados" />
+              </picture>
+            </div>
+            <figcaption>
+              <h3>Rack e redundância de link</h3>
+              <p>Patch panel, switch TP-Link de 24 portas, firewall FortiGate, fibra com contingência 4G, nobreak e cabeamento identificado.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="field__item field__item--fortigate" data-reveal="picture">
+            <div class="field__frame">
+              <picture>
+                <source srcset="img/campo-fortigate.webp" type="image/webp" />
+                <img src="img/campo-fortigate.jpg" width="1080" height="585" loading="lazy"
+                     alt="Firewall Fortinet FortiGate 30E instalado no rack, com as luzes de energia e WAN acesas" />
+              </picture>
+            </div>
+            <figcaption>
+              <h3>Segurança de borda: FortiGate 30E</h3>
+              <p>Instalação física, configuração das interfaces WAN/LAN e ativação do firewall para controlar o tráfego da empresa.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="field__item field__item--pdv" data-reveal="picture">
+            <div class="field__frame">
+              <picture>
+                <source srcset="img/campo-pdv.webp" type="image/webp" />
+                <img src="img/campo-pdv.jpg" width="307" height="539" loading="lazy"
+                     alt="Frente de caixa com dois terminais, teclados, impressora de cupom e equipamentos organizados sob o balcão" />
+              </picture>
+            </div>
+            <figcaption>
+              <h3>Frente de caixa (ERP/PDV)</h3>
+              <p>Terminais Dell, impressora de cupom, leitores, switch local e proteção elétrica organizados sob o balcão.</p>
+            </figcaption>
+          </figure>
+
+          <dl class="field__facts" data-reveal>
+            <div><dt>Empresa</dt><dd>Santa Efigêninha Soluções em Tecnologia</dd></div>
+            <div><dt>Função</dt><dd>Técnico de Suporte e Infraestrutura de TI</dd></div>
+            <div><dt>Período</dt><dd>Outubro de 2020 a novembro de 2023</dd></div>
+            <div><dt>Também</dt><dd>Implantação de ERP/PDV no varejo e treinamento das equipes</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 9. MANIFESTO (as duas metades se encontram na rolagem) ============================ -->
+    <section class="manifesto" data-theme="dark" data-manifesto aria-label="Manifesto">
+      <div class="manifesto__half manifesto__half--wine" data-manifesto-left>
+        <p class="display">Menos ideia<br />parada.</p>
+      </div>
+      <div class="manifesto__half manifesto__half--paper" data-manifesto-right>
+        <p class="display">Mais solução<br />real.</p>
+      </div>
+    </section>
+
+    <!-- ============================ 10. CONTATO ============================ -->
+    <section class="contact" id="contato" data-theme="dark">
+      <div class="container">
+        <h2 class="display contact__title" data-reveal-lines>
+          <span class="line"><span>Vamos</span></span>
+          <span class="line"><span class="is-accent">crescer</span></span>
+          <span class="line"><span>juntos</span></span>
+        </h2>
+
+        <div class="contact__grid">
+          <p class="contact__lead" data-reveal>
+            Tem uma ideia, um projeto ou uma vaga? Me conta o que você precisa e a gente
+            descobre o melhor caminho juntos.
+          </p>
+
+          <ul class="contact__list">
+            <li data-reveal>
+              <a class="contact-row" href="mailto:leandrogregoriomusic@gmail.com">
+                <span class="contact-row__label">E-mail</span>
+                <span class="contact-row__value">leandrogregoriomusic@gmail.com</span>
+                <span class="contact-row__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li data-reveal>
+              <a class="contact-row" href="https://www.linkedin.com/in/leandrogregorioo" target="_blank" rel="noopener">
+                <span class="contact-row__label">LinkedIn</span>
+                <span class="contact-row__value">/in/leandrogregorioo</span>
+                <span class="contact-row__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li data-reveal>
+              <a class="contact-row" href="https://github.com/LeandroGregorioo" target="_blank" rel="noopener">
+                <span class="contact-row__label">GitHub</span>
+                <span class="contact-row__value">@LeandroGregorioo</span>
+                <span class="contact-row__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ RODAPÉ ============================ -->
+  <footer class="footer" data-theme="dark">
+    <div class="container footer__inner">
+      <p class="footer__name">Leandro Gregório</p>
+      <p>Feito com HTML, CSS e JavaScript.</p>
+      <p>©<span data-year>2026</span></p>
+      <a class="link-line" href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Scripts em ordem: utilidades → cursor/interações → animações de rolagem → inicialização -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
